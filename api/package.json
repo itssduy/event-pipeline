@@ -1,0 +1,24 @@
+{
+  "name": "event-pipeline",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/itssduy/event-pipeline.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/itssduy/event-pipeline/issues"
+  },
+  "homepage": "https://github.com/itssduy/event-pipeline#readme",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
