@@ -1,0 +1,36 @@
+services:
+  db:
+    image: postgres
+    restart: always
+    environment:
+      POSTGRES_DB: db
+      POSTGRES_PASSWORD: pass
+      POSTGRES_USER: user
+    ports: 
+      - 5432:5432
+
+  adminer:
+    image: adminer
+    restart: always
+    ports:
+      - 8080:8080
+
+  seed:
+    build: ./api
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: postgres://user:pass@db:5432/db
+    command: npm run seed
+
+  backend:
+    build: ./api
+    depends_on:
+      - db
+      - seed
+    environment:
+      DATABASE_URL: postgres://user:pass@db:5432/db
+    ports:
+      - "8000:8000"
+    command: npm run dev
+
